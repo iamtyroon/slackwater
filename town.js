@@ -54,7 +54,7 @@ export const things = [
 
 export const boatNote = 'The All the Screens. Named after a dream somebody had, all of it, in one night.';
 export const bakerNote = 'The baker. Every evening she walks down to meet the boat. Nobody has asked.';
-export const catNote = 'The cat. He turned up on a Sunday. Nobody has named him yet, and he has not brought it up.';
+export const catNote = 'Pip, the cat. He turned up on a Sunday and had a name by bedtime. He acts as if he always did.';
 
 // Where the cat's feet are, tail end first. When he follows the baker he keeps a few steps behind.
 export const catSpots = {

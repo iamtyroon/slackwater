@@ -75,6 +75,6 @@ export function sentence(d) {
     dark ? `${sky}, ${moonName(moonPhase(d))}.` : `${sky}.`,
     t.slack ? 'Slack water: for a few minutes nothing is going anywhere.' : t.flow > 0 ? 'The tide is coming in.' : 'The tide is going out.',
     { home: 'The boat is home.', leaving: 'The boat is just leaving.', away: 'The boat is out, back before six.', returning: 'The boat is coming in.' }[b.state],
-    k > 0 ? `The baker has gone down to the jetty. ${cat(h, weather(d)) === 'window' ? 'The cat has stayed in.' : 'So has the cat.'}` : k === 0 ? 'The baker is at her door.' : ovenLit(h) && h < 6 ? 'The baker is already up.' : '',
+    k > 0 ? `The baker has gone down to the jetty. ${cat(h, weather(d)) === 'window' ? 'Pip the cat has stayed in.' : 'So has Pip, the cat.'}` : k === 0 ? 'The baker is at her door.' : ovenLit(h) && h < 6 ? 'The baker is already up.' : '',
   ].filter(Boolean).join(' ');
 }

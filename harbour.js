@@ -157,7 +157,7 @@ function draw(ms) {
     const head = c === '^';
     put(spot.x + i, spot.y, head && eyes ? ':' : c, head && eyes ? '#ffd866' : p.night > 0.5 && where !== 'window' ? '#0b0e2a' : '#221d2b');
   });
-  hits.push({ x: spot.x - 1, y: spot.y - 1, w: 5, h: 3, name: 'The cat', note: T.catNote });
+  hits.push({ x: spot.x - 1, y: spot.y - 1, w: 5, h: 3, name: 'Pip', note: T.catNote });
 
   if (p.night < 0.6 && sky !== 'rain') for (let n = 0; n < 4; n++) {
     const a = s * (0.10 + n * 0.017) + n * 2;
