@@ -149,6 +149,16 @@ function draw(ms) {
     put(x, 25, 'o', mix('#7a4630', '#ffd9a8', p.night)); put(x, 26, 'A', mix('#fffdf4', '#dfe2ff', p.night));
     hits.push({ x: x - 1, y: 24, w: 3, h: 3, name: 'The baker', note: T.bakerNote });
   }
+  // The cat is black, so after dark he is mostly eyes.
+  const where = C.cat(h, sky), her = Math.round(97 + (T.JETTY.from + 2 - 97) * (k ?? 0));
+  const spot = T.catSpots[where] ?? { x: where === 'following' ? her + 3 : her - 5, y: T.QUAY - 1, west: where === 'following' };
+  const eyes = p.night > 0.5 && s % 7 > 0.3;
+  [...(spot.asleep ? 'mm~' : spot.west ? '^m~' : '~m^')].forEach((c, i) => {
+    const head = c === '^';
+    put(spot.x + i, spot.y, head && eyes ? ':' : c, head && eyes ? '#ffd866' : p.night > 0.5 && where !== 'window' ? '#0b0e2a' : '#221d2b');
+  });
+  hits.push({ x: spot.x - 1, y: spot.y - 1, w: 5, h: 3, name: 'The cat', note: T.catNote });
+
   if (p.night < 0.6 && sky !== 'rain') for (let n = 0; n < 4; n++) {
     const a = s * (0.10 + n * 0.017) + n * 2;
     put(50 + n * 9 + Math.sin(a) * 22, 15 + n + Math.cos(a * 1.7) * 3, Math.sin(s * 3 + n * 2) > 0 ? 'v' : '-', mix(skyAt(15), '#33384f', 0.75));

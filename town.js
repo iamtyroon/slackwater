@@ -54,6 +54,16 @@ export const things = [
 
 export const boatNote = 'The All the Screens. Named after a dream somebody had, all of it, in one night.';
 export const bakerNote = 'The baker. Every evening she walks down to meet the boat. Nobody has asked.';
+export const catNote = 'The cat. He turned up on a Sunday. Nobody has named him yet, and he has not brought it up.';
+
+// Where the cat's feet are, tail end first. When he follows the baker he keeps a few steps behind.
+export const catSpots = {
+  window: { x: 89, y: 25 },
+  chimney: { x: 94, y: 19 },
+  step: { x: 82, y: 26 },
+  hill: { x: 114, y: hillTop(115) - 1, asleep: true },
+  jetty: { x: JETTY.from + 1, y: QUAY - 1, west: true },
+};
 
 export const boatArt = [
   '       |\\       ',

@@ -17,11 +17,14 @@ for (const art of [T.boatArt, T.traderArt]) assert.ok(art.every(r => r.length ==
 const dates = [...readFileSync(new URL('index.html', import.meta.url), 'utf8').matchAll(/<time datetime="([\d-]+)"/g)].map(m => m[1]);
 assert.ok(dates.length && dates.every((d, i) => !i || d <= dates[i - 1]), 'logbook must run newest first');
 
+for (const s of Object.values(T.catSpots)) assert.ok(s.x >= 0 && s.x + 3 <= T.COLS && s.y >= 0 && s.y < T.ROWS, 'the cat has left town');
+
 // Every minute of a month: the town always has something sane to say.
 let turns = 0, was = false;
 for (let m = 0; m < 30 * 1440; m++) {
   const d = new Date(2026, 11, 24, 0, m), h = C.hourOf(d), t = C.tide(d), b = C.boat(h), k = C.baker(h);
   assert.ok(Math.abs(t.level) <= 1 && b.away >= 0 && b.away <= 1 && (k === null || (k >= 0 && k <= 1)));
+  for (const sky of ['clear', 'rain']) assert.ok(T.catSpots[C.cat(h, sky)] || k !== null, 'the cat is following nobody');
   assert.doesNotMatch(C.sentence(d), /undefined|NaN/);
   if (t.slack && !was) turns++;
   was = t.slack;
